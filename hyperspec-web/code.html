@@ -1,0 +1,33 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.5">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">import numpy as np</p>
+<p class="p1">import matplotlib.pyplot as plt</p>
+<p class="p1">from matplotlib import cm</p>
+<p class="p2"><br></p>
+<p class="p1"># cube: H x W x B, anomaly_score: H x W</p>
+<p class="p1"># Choose 3 bands for RGB (change indices to match your data)</p>
+<p class="p1">rgb = cube[:, :, [29, 19, 9]].astype(float)</p>
+<p class="p1">rgb = (rgb - rgb.min()) / (rgb.max() - rgb.min() + 1e-9)</p>
+<p class="p1">plt.imsave('original.png', rgb)</p>
+<p class="p2"><br></p>
+<p class="p1"># Create RGBA anomaly overlay (jet colormap + alpha from score)</p>
+<p class="p1">scores = anomaly_score.astype(float)</p>
+<p class="p1">scores = (scores - scores.min()) / (scores.max() - scores.min() + 1e-9)</p>
+<p class="p1">cmap = cm.get_cmap('jet')</p>
+<p class="p1">rgba = cmap(scores)<span class="Apple-converted-space">          </span># shape H x W x 4</p>
+<p class="p1">rgba[..., 3] = scores * 0.9<span class="Apple-converted-space">  </span># alpha proportional to score</p>
+<p class="p1">plt.imsave('anomaly.png', rgba)</p>
+</body>
+</html>
